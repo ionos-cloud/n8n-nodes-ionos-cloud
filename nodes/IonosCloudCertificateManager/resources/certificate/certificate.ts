@@ -1,4 +1,5 @@
 import type { INodeProperties } from 'n8n-workflow';
+import { returnAllPagination } from '../../../../utils/pagination';
 
 const showForCertificateId = {
 	operation: ['get', 'update', 'delete'],
@@ -70,15 +71,7 @@ export const certificateDescriptions: INodeProperties[] = [
 				paginate: '={{ $value }}',
 			},
 			operations: {
-				pagination: {
-					type: 'offset',
-					properties: {
-						limitParameter: 'limit',
-						offsetParameter: 'offset',
-						pageSize: 100,
-						type: 'query',
-					},
-				},
+				pagination: returnAllPagination(100),
 			},
 		},
 	},

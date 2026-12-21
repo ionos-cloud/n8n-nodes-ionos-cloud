@@ -1,4 +1,5 @@
 import type { INodeProperties } from 'n8n-workflow';
+import { returnAllPagination } from '../../../../utils/pagination';
 
 const showForRequestGetMany = {
 	operation: ['getAll'],
@@ -214,15 +215,7 @@ export const requestDescriptions: INodeProperties[] = [
 				paginate: '={{ $value }}',
 			},
 			operations: {
-				pagination: {
-					type: 'offset',
-					properties: {
-						limitParameter: 'limit',
-						offsetParameter: 'offset',
-						pageSize: 1000,
-						type: 'query',
-					},
-				},
+				pagination: returnAllPagination(1000),
 			},
 		},
 	},
