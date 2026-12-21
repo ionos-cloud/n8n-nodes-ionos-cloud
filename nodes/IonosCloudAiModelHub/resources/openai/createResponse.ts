@@ -1,5 +1,6 @@
 import type { INodeProperties } from 'n8n-workflow';
 import { modelsLoadOptions } from './openai';
+import { parseJsonBodyField } from '../../../../utils/jsonBodyField';
 
 const showForCreateResponse = {
 	resource: ['openai'],
@@ -116,8 +117,7 @@ export const createResponseDescriptions: INodeProperties[] = [
 					send: {
 						type: 'body',
 						property: 'tools',
-						// A JSON field holds JSON text unless an expression already produced an array
-						value: '={{ typeof $value === "string" ? JSON.parse($value) : $value }}',
+						preSend: [parseJsonBodyField('tools', 'Tools')],
 					},
 				},
 			},
