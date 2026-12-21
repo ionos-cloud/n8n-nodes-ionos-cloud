@@ -1,4 +1,5 @@
 import type { INodeProperties } from 'n8n-workflow';
+import { parseJsonBodyField } from '../../../../utils/jsonBodyField';
 import { sendBodyAsMultipartFormData } from '../../../../utils/multipartFormData';
 
 /**
@@ -299,6 +300,7 @@ export const openaiDescriptions: INodeProperties[] = [
 					send: {
 						type: 'body',
 						property: 'logit_bias',
+						preSend: [parseJsonBodyField('logit_bias', 'Logit Bias')],
 					},
 				},
 			},
@@ -364,6 +366,7 @@ export const openaiDescriptions: INodeProperties[] = [
 					send: {
 						type: 'body',
 						property: 'response_format',
+						preSend: [parseJsonBodyField('response_format', 'Response Format')],
 					},
 				},
 			},
@@ -418,6 +421,9 @@ export const openaiDescriptions: INodeProperties[] = [
 					send: {
 						type: 'body',
 						property: 'tool_choice',
+						preSend: [
+							parseJsonBodyField('tool_choice', 'Tool Choice', ['none', 'auto', 'required']),
+						],
 					},
 				},
 			},
@@ -431,6 +437,7 @@ export const openaiDescriptions: INodeProperties[] = [
 					send: {
 						type: 'body',
 						property: 'tools',
+						preSend: [parseJsonBodyField('tools', 'Tools')],
 					},
 				},
 			},
@@ -544,6 +551,7 @@ export const openaiDescriptions: INodeProperties[] = [
 					send: {
 						type: 'body',
 						property: 'logit_bias',
+						preSend: [parseJsonBodyField('logit_bias', 'Logit Bias')],
 					},
 				},
 			},
