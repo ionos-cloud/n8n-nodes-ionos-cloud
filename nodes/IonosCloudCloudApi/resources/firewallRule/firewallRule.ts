@@ -1,4 +1,5 @@
 import type { INodeProperties } from 'n8n-workflow';
+import { returnAllPagination } from '../../../../utils/pagination';
 
 const showForFirewallRuleId = {
 	operation: ['get', 'update', 'delete'],
@@ -92,15 +93,7 @@ export const firewallRuleDescriptions: INodeProperties[] = [
 				paginate: '={{ $value }}',
 			},
 			operations: {
-				pagination: {
-					type: 'offset',
-					properties: {
-						limitParameter: 'limit',
-						offsetParameter: 'offset',
-						pageSize: 100,
-						type: 'query',
-					},
-				},
+				pagination: returnAllPagination(100),
 			},
 		},
 	},

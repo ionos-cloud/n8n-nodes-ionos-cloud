@@ -1,4 +1,5 @@
 import type { INodeProperties } from 'n8n-workflow';
+import { returnAllPagination } from '../../../../utils/pagination';
 
 const showForNetworkLoadBalancerCreateOrUpdate = {
 	operation: ['create', 'update'],
@@ -126,15 +127,7 @@ export const networkLoadBalancerDescriptions: INodeProperties[] = [
 				paginate: '={{ $value }}',
 			},
 			operations: {
-				pagination: {
-					type: 'offset',
-					properties: {
-						limitParameter: 'limit',
-						offsetParameter: 'offset',
-						pageSize: 100,
-						type: 'query',
-					},
-				},
+				pagination: returnAllPagination(100),
 			},
 		},
 	},
